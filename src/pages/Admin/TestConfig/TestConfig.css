@@ -1,0 +1,287 @@
+.test-config-page {
+    animation: fadeIn 0.4s ease;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    margin-bottom: 0.25rem;
+}
+
+.page-header p {
+    color: var(--admin-text-secondary);
+}
+
+.create-test-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--admin-primary);
+    color: white;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.create-test-btn:hover {
+    background: var(--admin-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Config Stats */
+.config-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.config-stat-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--admin-bg-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+}
+
+.config-stat-card svg {
+    color: var(--admin-primary);
+}
+
+.config-stat-card .value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    line-height: 1;
+}
+
+.config-stat-card .label {
+    font-size: 0.8125rem;
+    color: var(--admin-text-secondary);
+}
+
+/* Filter Tabs */
+.filter-tabs {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.375rem;
+    background: var(--admin-bg-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+}
+
+.filter-tabs .tab {
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--admin-text-secondary);
+    transition: all 0.2s ease;
+}
+
+.filter-tabs .tab:hover {
+    color: var(--admin-text);
+}
+
+.filter-tabs .tab.active {
+    background: var(--admin-primary);
+    color: white;
+}
+
+/* Config List */
+.config-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.config-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--admin-bg-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.config-card:hover {
+    border-color: var(--admin-primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.config-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.config-content {
+    flex: 1;
+}
+
+.config-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.config-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--admin-text);
+}
+
+.type-badge {
+    padding: 0.25rem 0.625rem;
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.type-badge.mcq {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.type-badge.coding {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+}
+
+.type-badge.interview {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.config-meta {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 0.625rem;
+}
+
+.config-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--admin-text-secondary);
+}
+
+.config-meta svg {
+    color: var(--admin-primary);
+}
+
+.config-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.topic-tag {
+    padding: 0.25rem 0.5rem;
+    background: var(--admin-bg);
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    color: var(--admin-text-secondary);
+}
+
+.config-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.config-actions .action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.config-actions .action-btn:hover {
+    border-color: var(--admin-primary);
+    color: var(--admin-primary);
+}
+
+.config-actions .action-btn.delete:hover {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+.view-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: var(--admin-primary);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-left: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .config-card {
+        flex-wrap: wrap;
+    }
+
+    .config-actions {
+        width: 100%;
+        margin-top: 1rem;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .config-stats {
+        flex-direction: column;
+    }
+
+    .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .config-meta {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}

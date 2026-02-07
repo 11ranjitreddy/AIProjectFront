@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**
+        - id: placement-service
+          uri: lb://placement-service
+          predicates:
+            - Path=/api/drives/**
+        - id: assessment-service
+          uri: lb://assessment-service
+          predicates:
+            - Path=/api/tests/**
+        - id: interview-service
+          uri: lb://interview-service
+          predicates:
+            - Path=/api/interviews/**
+      cors:
+        allowedOrigins: "http://localhost:5173,http://localhost:5174"
+        allowedMethods: "*"
+        allowedHeaders: "*"
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/

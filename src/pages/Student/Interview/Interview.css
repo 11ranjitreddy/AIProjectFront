@@ -1,0 +1,471 @@
+.interview-base {
+    min-height: calc(100vh - 80px);
+    /* Adjust based on layout */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease;
+    padding: 2rem;
+}
+
+/* 1. Intro Step */
+.intro-step {
+    text-align: center;
+}
+
+.content-card {
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-badge {
+    width: 80px;
+    height: 80px;
+    background: var(--student-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.intro-step h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--student-text);
+    margin-bottom: 0.5rem;
+}
+
+.intro-step .subtitle {
+    color: var(--student-text-secondary);
+    margin-bottom: 2.5rem;
+}
+
+.instructions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--student-bg);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.instruction-item svg {
+    color: var(--student-primary);
+    flex-shrink: 0;
+}
+
+.instruction-item span {
+    font-size: 0.9375rem;
+    color: var(--student-text);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--student-gradient);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.success-message {
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.error-message {
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 8px;
+    width: 100%;
+}
+
+.ready-state {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Active Session Layout */
+.active-session {
+    justify-content: flex-start;
+    padding-top: 4rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.progress-container {
+    width: 100%;
+    margin-bottom: 3rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    color: var(--student-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.progress-track {
+    height: 8px;
+    background: var(--student-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--student-gradient);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.active-content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* Question Card */
+.question-card,
+.recording-card {
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 24px;
+    padding: 3rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.status-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--student-text-secondary);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.status-label.recording {
+    color: #ef4444;
+    animation: pulseText 2s infinite;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.waveform {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 60px;
+}
+
+.waveform .bar {
+    width: 6px;
+    height: 100%;
+    background: var(--student-primary);
+    border-radius: 3px;
+    opacity: 0.3;
+    transition: all 0.2s ease;
+}
+
+.waveform.playing .bar {
+    animation: wave 1s infinite ease-in-out;
+    opacity: 1;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        height: 20%;
+    }
+
+    50% {
+        height: 100%;
+    }
+}
+
+@keyframes pulseText {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.control-btn.play,
+.control-btn.pause {
+    width: 80px;
+    height: 80px;
+    background: var(--student-text);
+    color: var(--student-bg);
+}
+
+.control-btn.play:hover,
+.control-btn.pause:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn.replay {
+    width: 50px;
+    height: 50px;
+    background: var(--student-bg);
+    border: 1px solid var(--student-border);
+    color: var(--student-text-secondary);
+}
+
+.control-btn.replay:hover {
+    border-color: var(--student-text);
+    color: var(--student-text);
+}
+
+.audio-progress {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+}
+
+.audio-progress .track {
+    height: 4px;
+    background: var(--student-border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.audio-progress .fill {
+    height: 100%;
+    background: var(--student-text);
+}
+
+.ready-answer {
+    max-width: 300px;
+}
+
+/* Recording Card */
+.mic-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--student-bg);
+    border: 2px solid var(--student-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--student-text-secondary);
+    margin-bottom: 2rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.mic-container.active {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.pulse-ring {
+    position: absolute;
+    inset: -10px;
+    border: 2px solid #ef4444;
+    border-radius: 50%;
+    opacity: 0;
+    animation: pulseRing 1.5s infinite;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--student-text);
+    margin-bottom: 2.5rem;
+}
+
+.recording-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.record-btn {
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.record-btn.start {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.record-btn.start:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.record-btn.stop {
+    background: var(--student-text);
+    color: var(--student-bg);
+}
+
+.record-btn.stop:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.recording-hint {
+    color: var(--student-text-secondary);
+    font-size: 0.9375rem;
+}
+
+/* Security Footer */
+.session-security {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--student-text-secondary);
+    font-size: 0.8125rem;
+    opacity: 0.7;
+}
+
+/* Completed Step */
+.completed-step {
+    text-align: center;
+}
+
+.success-ring {
+    width: 100px;
+    height: 100px;
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.completed-step h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.completed-step p {
+    color: var(--student-text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .content-card,
+    .question-card,
+    .recording-card {
+        padding: 2rem 1.5rem;
+    }
+}

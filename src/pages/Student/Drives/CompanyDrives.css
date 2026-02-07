@@ -1,0 +1,340 @@
+.company-drives-page {
+    animation: fadeIn 0.4s ease;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--student-text);
+    margin-bottom: 0.25rem;
+}
+
+.page-header p {
+    color: var(--student-text-secondary);
+}
+
+.stats-summary {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 12px;
+}
+
+.stat-item .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--student-text);
+}
+
+.stat-item .stat-label {
+    font-size: 0.75rem;
+    color: var(--student-text-secondary);
+}
+
+.stat-item.eligible .stat-value {
+    color: #22c55e;
+}
+
+.stat-item.applied .stat-value {
+    color: var(--student-primary);
+}
+
+/* Filters Bar */
+.filters-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.filters-bar .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 12px;
+    min-width: 300px;
+}
+
+.filters-bar .search-box svg {
+    color: var(--student-text-secondary);
+}
+
+.filters-bar .search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 0.9375rem;
+    color: var(--student-text);
+    width: 100%;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1rem;
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 10px;
+    color: var(--student-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--student-primary);
+    color: var(--student-primary);
+}
+
+.filter-btn.active {
+    background: var(--student-primary);
+    border-color: var(--student-primary);
+    color: white;
+}
+
+/* Drives Grid */
+.drives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.5rem;
+}
+
+.drive-card {
+    background: var(--student-bg-card);
+    border: 1px solid var(--student-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.drive-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.drive-card.not-eligible {
+    opacity: 0.7;
+}
+
+.drive-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.company-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--student-gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.company-info h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--student-text);
+    margin-bottom: 0.125rem;
+}
+
+.company-info .role {
+    font-size: 0.875rem;
+    color: var(--student-text-secondary);
+}
+
+.applied-badge {
+    margin-left: auto;
+    padding: 0.375rem 0.75rem;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--student-primary);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.drive-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--student-text-secondary);
+}
+
+.detail-row svg {
+    width: 16px;
+    height: 16px;
+}
+
+.skills-required {
+    margin-bottom: 1.25rem;
+}
+
+.skills-required .label {
+    font-size: 0.75rem;
+    color: var(--student-text-secondary);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.skills-required .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.skills-required .skill-tag {
+    padding: 0.25rem 0.625rem;
+    background: var(--student-bg);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--student-text);
+}
+
+.eligibility-section {
+    padding: 0.875rem;
+    background: var(--student-bg);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.eligibility-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.eligibility-status.eligible {
+    color: #22c55e;
+}
+
+.eligibility-status.not-eligible {
+    color: #ef4444;
+}
+
+.drive-actions {
+    display: flex;
+}
+
+.apply-btn,
+.view-status-btn,
+.improve-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.apply-btn {
+    background: var(--student-gradient);
+    color: white;
+}
+
+.apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.view-status-btn {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--student-primary);
+    border: 1px solid var(--student-primary);
+}
+
+.view-status-btn:hover {
+    background: var(--student-primary);
+    color: white;
+}
+
+.improve-btn {
+    background: transparent;
+    border: 1px solid var(--student-border);
+    color: var(--student-text-secondary);
+}
+
+.improve-btn:hover {
+    border-color: #f59e0b;
+    color: #f59e0b;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .stats-summary {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters-bar .search-box {
+        min-width: 100%;
+    }
+
+    .filter-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .drives-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-item {
+        flex: 1;
+        padding: 0.625rem 1rem;
+    }
+}

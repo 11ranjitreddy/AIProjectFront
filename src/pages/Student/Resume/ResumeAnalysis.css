@@ -1,0 +1,464 @@
+.resume-analysis-page {
+    animation: fadeIn 0.4s ease;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--student-text);
+    margin-bottom: 0.25rem;
+}
+
+.page-header p {
+    color: var(--student-text-secondary);
+}
+
+.upload-new-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--student-primary);
+    color: white;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.upload-new-btn:hover {
+    background: var(--student-primary-dark);
+    transform: translateY(-2px);
+}
+
+.analysis-content {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Score Overview Card */
+.score-overview-card {
+    background: var(--student-bg-card);
+    border-radius: 20px;
+    border: 1px solid var(--student-border);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.score-display {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.score-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-ring circle {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.score-ring circle.bg {
+    stroke: var(--student-border);
+}
+
+.score-ring circle.progress {
+    stroke: url(#scoreGradient);
+    stroke: var(--student-primary);
+    transition: stroke-dashoffset 1s ease;
+}
+
+.score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--student-text);
+}
+
+.score-max {
+    font-size: 1.25rem;
+    color: var(--student-text-secondary);
+    margin-left: 0.25rem;
+}
+
+.score-info h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--student-text);
+    margin-bottom: 0.5rem;
+}
+
+.score-info p {
+    color: var(--student-text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.score-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.score-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+}
+
+.score-breakdown h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--student-text);
+    margin-bottom: 1rem;
+}
+
+.breakdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.breakdown-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.breakdown-label {
+    font-size: 0.875rem;
+    color: var(--student-text-secondary);
+}
+
+.breakdown-bar {
+    height: 8px;
+    background: var(--student-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--student-gradient);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.breakdown-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--student-text);
+    text-align: right;
+}
+
+/* Skills Analysis Card */
+.skills-analysis-card {
+    background: var(--student-bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--student-border);
+    overflow: hidden;
+}
+
+.skills-analysis-card .card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--student-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.skills-analysis-card .card-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--student-text);
+}
+
+.skills-analysis-card .card-header h3 svg {
+    color: #f59e0b;
+}
+
+.ai-badge {
+    padding: 0.25rem 0.625rem;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+    border-radius: 20px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #8b5cf6;
+    text-transform: uppercase;
+}
+
+.skills-analysis-card .card-body {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.skill-category {
+    padding: 1rem;
+    background: var(--student-bg);
+    border-radius: 12px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.category-title.strong {
+    color: #22c55e;
+}
+
+.category-title.moderate {
+    color: #f59e0b;
+}
+
+.category-title.improve {
+    color: #ef4444;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.skill-tag.strong {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+.skill-tag.moderate {
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+}
+
+.skill-tag.improve {
+    background: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+}
+
+/* Suggestions Card */
+.suggestions-card {
+    background: var(--student-bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--student-border);
+    overflow: hidden;
+}
+
+.suggestions-card .card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--student-border);
+}
+
+.suggestions-card .card-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--student-text);
+}
+
+.suggestions-card .card-header h3 svg {
+    color: #f59e0b;
+}
+
+.suggestions-card .card-body {
+    padding: 1rem;
+}
+
+.suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--student-bg);
+    border-radius: 12px;
+    border-left: 3px solid;
+    transition: all 0.2s ease;
+}
+
+.suggestion-item:hover {
+    transform: translateX(4px);
+}
+
+.suggestion-item.high {
+    border-left-color: #ef4444;
+}
+
+.suggestion-item.medium {
+    border-left-color: #f59e0b;
+}
+
+.suggestion-item.low {
+    border-left-color: #22c55e;
+}
+
+.suggestion-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--student-gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.suggestion-content {
+    flex: 1;
+}
+
+.suggestion-content p {
+    font-size: 0.9375rem;
+    color: var(--student-text);
+    margin-bottom: 0.375rem;
+}
+
+.priority-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.priority-tag.high {
+    color: #ef4444;
+}
+
+.priority-tag.medium {
+    color: #f59e0b;
+}
+
+.priority-tag.low {
+    color: #22c55e;
+}
+
+.learn-more-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.875rem;
+    background: transparent;
+    border: 1px solid var(--student-border);
+    border-radius: 8px;
+    color: var(--student-text-secondary);
+    font-size: 0.8125rem;
+    transition: all 0.2s ease;
+}
+
+.learn-more-btn:hover {
+    border-color: var(--student-primary);
+    color: var(--student-primary);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .score-overview-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .skills-analysis-card .card-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .score-display {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .score-badges {
+        align-items: center;
+    }
+
+    .breakdown-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .suggestion-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .learn-more-btn {
+        align-self: flex-end;
+    }
+}
